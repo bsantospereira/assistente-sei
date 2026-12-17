@@ -3,92 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Assistente SEI – guia aberto para servidores usarem com IA</title>
-<meta name="description" content="Instruções e base de conhecimento abertas para tirar dúvidas sobre o SEI no ChatGPT, Claude, Gemini ou Copilot. Projeto não oficial.">
+<title>Assistente SEI · guia aberto para servidores usarem com IA</title>
+<meta name="description" content="Instruções e base de conhecimento abertas para tirar dúvidas sobre o SEI no ChatGPT, Claude, Gemini ou Copilot, com cuidado com dados pessoais e sigilosos. Projeto não oficial.">
+<meta name="theme-color" content="#5B3C58">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D9668A' d='M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z'/%3E%3C/svg%3E">
 <style>
-:root{--fg:#1c2430;--mut:#5a6472;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8;--acc:#0b5d4b;--acc2:#e8f2ef;--warn:#7a4b00;--warnbg:#fff6e0}
-*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg)}
-a{color:var(--acc)}main{max-width:860px;margin:0 auto;padding:48px 22px 80px}
-.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);background:var(--acc2);padding:4px 10px;border-radius:99px}
-h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:16px 0 12px;letter-spacing:-.02em}
-h2{font-size:24px;margin:52px 0 14px}
-.lead{font-size:20px;color:var(--mut);margin:0 0 26px}
-.aviso{background:var(--warnbg);color:var(--warn);border-left:4px solid #d99a1e;padding:12px 16px;border-radius:6px;font-size:15px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
-.btn{display:inline-block;padding:11px 18px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);text-decoration:none;font-weight:600;background:#fff;cursor:pointer;font-size:16px}
-.btn.p{background:var(--acc);color:#fff}.btn:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
-.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
-ol li{margin-bottom:6px}code{background:#efece4;padding:1px 6px;border-radius:4px;font-size:.9em}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
-.ex{font-style:italic;color:var(--mut)}footer{margin-top:60px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:20px}
-#ok{margin-left:8px;color:var(--acc);font-weight:600}
+/* Fontes hospedadas no próprio site: nenhuma requisição a serviços de terceiros. */
+@font-face{font-family:"Cormorant";src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --blush:#FBEEF1;      /* fundo */
+  --rosa:#F3CCD6;       /* rosinha */
+  --rosa-forte:#D9668A; /* destaque */
+  --ameixa:#5B3C58;
+  --tinta:#3B2438;      /* texto */
+  --suave:#7A5D74;
+  --terracota:#C65D3B;
+  --ocre:#B38B59;
+  --offwhite:#F4EFE7;
+  --linha:#E8C3CE;
+  --serif:"Cormorant",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blush);color:var(--tinta);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ameixa);text-decoration-color:var(--rosa-forte);text-underline-offset:3px}
+a:hover{color:var(--rosa-forte)}
+:focus-visible{outline:2px solid var(--rosa-forte);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.star{display:inline-block;width:.85em;height:.85em;vertical-align:-.05em}
+.star path{fill:currentColor}
+
+/* topo */
+header{padding:26px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.marca{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--ameixa);text-decoration:none;display:flex;align-items:center;gap:10px}
+.marca .star{color:var(--rosa-forte)}
+nav a{font-size:14px;font-weight:500;color:var(--suave);text-decoration:none;margin-left:22px}
+nav a:hover{color:var(--rosa-forte)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 96px}
+.hero .wrap{position:relative;z-index:1}
+.olho{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa-forte);display:flex;align-items:center;gap:10px}
+.olho .star{color:var(--ocre)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,7.4vw,92px);line-height:.98;letter-spacing:-.015em;margin:22px 0 26px;max-width:9.6em;color:var(--ameixa)}
+h1 em{font-style:italic;color:var(--rosa-forte)}
+.lead{font-size:20px;max-width:34em;color:var(--suave);margin:0}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin:38px 0 0;align-items:center}
+.btn{font:600 15px/1 var(--sans);padding:15px 24px;border-radius:999px;border:1.5px solid var(--ameixa);color:var(--ameixa);background:transparent;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--ameixa);color:var(--blush)}
+.btn.cheio{background:var(--ameixa);color:var(--blush)}
+.btn.cheio:hover{background:var(--rosa-forte);border-color:var(--rosa-forte)}
+#ok{font-size:14px;color:var(--rosa-forte);font-weight:500}
+.ressalva{margin:46px 0 0;max-width:40em;font-size:15px;color:var(--suave);padding-left:18px;border-left:2px solid var(--rosa-forte)}
+.deco{position:absolute;right:-250px;top:10px;width:620px;height:620px;z-index:0;pointer-events:none}
+
+/* seções */
+section{padding:88px 0}
+.cab{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:baseline;margin-bottom:44px}
+.num{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--rosa-forte)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:0;color:var(--ameixa)}
+h2 em{font-style:italic;color:var(--rosa-forte)}
+.corpo{margin-left:144px}
+@media (max-width:760px){.cab{grid-template-columns:1fr;gap:6px}.corpo{margin-left:0}nav a{margin:0 18px 0 0}.deco{display:none}}
+
+/* 01: princípios em colunas, sem caixas */
+.principios{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.principios div{padding:22px 0;border-top:1px solid var(--linha)}
+.principios h3{font-family:var(--serif);font-weight:600;font-size:25px;margin:0 0 4px;color:var(--ameixa)}
+.principios p{margin:0;color:var(--suave);font-size:16px}
+@media (max-width:760px){.principios{grid-template-columns:1fr}}
+
+/* 02: faixa ameixa */
+.faixa{background:var(--ameixa);color:var(--offwhite);position:relative;overflow:hidden}
+.faixa h2{color:var(--offwhite)}
+.faixa h2 em,.faixa .num{color:var(--rosa)}
+.faixa a{color:var(--rosa);text-decoration-color:var(--rosa)}
+.mote{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.6vw,40px);line-height:1.2;color:var(--rosa);margin:0 0 40px;max-width:20em}
+.nunca{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.nunca li{padding:16px 0 16px 34px;border-top:1px solid rgba(243,204,214,.25);position:relative;font-size:16px}
+.nunca li::before{content:"";position:absolute;left:2px;top:22px;width:14px;height:14px;background:linear-gradient(45deg,transparent 44%,var(--rosa) 44%,var(--rosa) 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--rosa) 44%,var(--rosa) 56%,transparent 56%)}
+.rotulo{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa);margin:0 0 6px}
+.leis{font-size:16px;line-height:1.75;max-width:46em;opacity:.92}
+.faixa .pontos{position:absolute;right:28px;bottom:28px;width:180px;height:120px;opacity:.35}
+@media (max-width:760px){.nunca{grid-template-columns:1fr}}
+
+/* 03: instalação em linhas */
+.linhas{border-bottom:1px solid var(--linha)}
+.linha{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--linha)}
+.linha strong{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--ameixa);line-height:1.2}
+.linha span{color:var(--suave)}
+code{font-size:.88em;background:var(--rosa);color:var(--ameixa);padding:2px 7px;border-radius:6px}
+.obs{font-size:15px;color:var(--suave);margin-top:22px}
+@media (max-width:760px){.linha{grid-template-columns:1fr;gap:4px}}
+
+/* 04: perguntas */
+.perguntas{list-style:none;padding:0;margin:0 0 0 144px}
+@media (max-width:760px){.perguntas{margin-left:0}}
+.perguntas li{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,32px);line-height:1.3;color:var(--ameixa);padding:12px 0}
+.perguntas li::before{content:"“";color:var(--rosa-forte);margin-right:6px}
+.perguntas li::after{content:"”";color:var(--rosa-forte);margin-left:2px}
+
+/* 05 + rodapé */
+.erro p{max-width:40em;font-size:18px}
+footer{padding:56px 0 64px;border-top:1px solid var(--linha);font-size:14px;color:var(--suave)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer .star{color:var(--ocre);margin:0 8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
-<span class="tag">Aberto · gratuito · não oficial</span>
-<h1>Assistente SEI</h1>
-<p class="lead">Transforme a IA que você já usa num guia do SEI para o dia a dia: passo a passo com o nome certo dos botões e as regras que mais causam erro.</p>
-<p class="aviso"><strong>Projeto independente.</strong> Não é mantido pelo TRF4, pelo MGI nem por nenhum órgão, e não substitui o manual, as normas e o suporte do SEI do seu órgão. Verifique se a política do seu órgão permite usar a ferramenta de IA escolhida.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="estrela" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></symbol>
+  <pattern id="grade" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#E8A9BB"/></pattern>
+</svg>
 
-<div class="btns">
-  <button class="btn p" id="copiar" type="button">Copiar instruções (qualquer IA)</button><span id="ok" role="status" aria-live="polite"></span>
-  <a class="btn" href="assistente-sei.skill" download>Baixar Skill para Claude</a>
-  <a class="btn" href="conhecimento/base-sei.md" download>Baixar base de conhecimento</a>
+<header>
+  <div class="wrap">
+    <a class="marca" href="#topo"><svg class="star" aria-hidden="true"><use href="#estrela"/></svg>Assistente SEI</a>
+    <nav aria-label="Seções">
+      <a href="#etica">Dados e ética</a><a href="#usar">Como usar</a><a href="https://github.com/bsantospereira/assistente-sei">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+<div class="hero">
+  <svg class="deco" viewBox="0 0 620 620" aria-hidden="true">
+    <circle cx="330" cy="300" r="250" fill="none" stroke="#F3CCD6" stroke-width="56"/>
+    <path d="M80 300a250 250 0 0 1 250-250" fill="none" stroke="#D9668A" stroke-width="3"/>
+    <rect x="170" y="430" width="200" height="120" fill="url(#grade)" style="color:#E8A9BB"/>
+    <use href="#estrela" x="300" y="40" width="44" height="44" style="color:#B38B59"/>
+    <use href="#estrela" x="520" y="250" width="26" height="26" style="color:#C65D3B"/>
+    <use href="#estrela" x="250" y="470" width="18" height="18" style="color:#D9668A"/>
+  </svg>
+  <div class="wrap">
+    <p class="olho"><svg class="star" aria-hidden="true"><use href="#estrela"/></svg>Aberto · gratuito · não oficial</p>
+    <h1>Tire dúvidas do SEI <em>com a IA que você já usa.</em></h1>
+    <p class="lead">Um guia aberto que transforma o ChatGPT, o Claude, o Gemini ou o Copilot num apoio para o dia a dia no SEI: passo a passo com o nome certo dos botões e as regras que mais causam erro.</p>
+    <div class="acoes">
+      <button class="btn cheio" id="copiar" type="button">Copiar instruções</button>
+      <a class="btn" href="assistente-sei.skill" download>Skill para Claude</a>
+      <a class="btn" href="conhecimento/base-sei.md" download>Base de conhecimento</a>
+      <span id="ok" role="status" aria-live="polite"></span>
+    </div>
+    <p class="ressalva"><strong>Projeto independente.</strong> Não é mantido pelo TRF4, pelo MGI nem por nenhum órgão, e não substitui o manual, as normas e o suporte do SEI do seu órgão.</p>
+  </div>
 </div>
 
-<h2>Por que é seguro usar</h2>
-<div class="grid">
-  <div class="card"><h3>Não acessa o SEI</h3><p>Não pede login, senha nem token. Só explica como fazer.</p></div>
-  <div class="card"><h3>Não recebe processos</h3><p>Você não precisa colar documento nenhum. A dúvida é sobre o sistema, não sobre o conteúdo.</p></div>
-  <div class="card"><h3>Diz quando não sabe</h3><p>Instruído a não inventar botões e a apontar o manual ou o suporte do órgão.</p></div>
-  <div class="card"><h3>Fontes públicas</h3><p>Baseado em manuais oficiais e de órgãos, listados na própria base.</p></div>
-</div>
+<section>
+  <div class="wrap">
+    <div class="cab"><span class="num">01</span><h2>Feito para ser <em>seguro</em></h2></div>
+    <div class="corpo principios">
+      <div><h3>Não acessa o SEI</h3><p>Não pede login, senha nem token. Só explica como fazer.</p></div>
+      <div><h3>Não recebe processos</h3><p>A dúvida é sobre o sistema, nunca sobre o conteúdo dos documentos.</p></div>
+      <div><h3>Diz quando não sabe</h3><p>É instruído a não inventar botões e a indicar o manual ou o suporte do órgão.</p></div>
+      <div><h3>Fontes públicas</h3><p>Baseado em manuais oficiais e de órgãos, todos citados na própria base.</p></div>
+    </div>
+  </div>
+</section>
 
-<h2>Dados pessoais, sigilo e ética</h2>
-<p><strong>Para tirar dúvida sobre o SEI, a IA não precisa saber nada sobre os seus processos.</strong> Descreva a tela e a ação, nunca o caso.</p>
-<div class="card" style="border-left:4px solid #b3261e">
-<h3>Nunca cole numa ferramenta de IA</h3>
-<ul style="margin:6px 0 0;color:var(--mut);font-size:15px">
-<li>senhas, tokens ou dados de certificado digital;</li>
-<li>números de processos sigilosos ou restritos;</li>
-<li>nome, CPF, matrícula, endereço ou dados de saúde de cidadãos ou colegas;</li>
-<li>trechos, prints ou anexos de documentos restritos, sigilosos ou classificados.</li>
-</ul>
-</div>
-<p>Esses cuidados se apoiam na LGPD (Lei nº 13.709/2018), na Lei de Acesso à Informação (Lei nº 12.527/2011), no dever de sigilo do servidor (Lei nº 8.112/1990, art. 116, VIII), no Código de Ética do Servidor Público (Decreto nº 1.171/1994) e nas <a href="https://www.gov.br/amplia">orientações de IA generativa do governo federal</a>. A política de IA do seu órgão prevalece sobre este guia, e a responsabilidade pelo ato é sempre do servidor.</p>
-<p>O projeto <strong>não coleta nenhum dado</strong>: esta página não tem login, formulário, cookies nem rastreamento. <a href="USO-RESPONSAVEL.md">Leia o compromisso completo de uso responsável.</a></p>
+<section class="faixa" id="etica">
+  <svg class="pontos" aria-hidden="true" style="color:#F3CCD6"><rect width="180" height="120" fill="url(#grade)"/></svg>
+  <div class="wrap">
+    <div class="cab"><span class="num">02</span><h2>Dados pessoais, sigilo <em>e ética</em></h2></div>
+    <div class="corpo">
+      <p class="mote">Para tirar dúvida sobre o SEI, a IA não precisa saber nada sobre os seus processos. Descreva a tela, nunca o caso.</p>
+      <p class="rotulo">Nunca cole numa ferramenta de IA</p>
+      <ul class="nunca">
+        <li>Senhas, tokens ou dados de certificado digital</li>
+        <li>Números de processos sigilosos ou restritos</li>
+        <li>Nome, CPF, matrícula, endereço ou dados de saúde de cidadãos e colegas</li>
+        <li>Trechos, prints ou anexos de documentos restritos, sigilosos ou classificados</li>
+      </ul>
+      <p class="leis">Esses cuidados se apoiam na LGPD (Lei nº 13.709/2018), na Lei de Acesso à Informação (Lei nº 12.527/2011), no dever de sigilo do servidor (Lei nº 8.112/1990, art. 116, VIII), no Código de Ética do Servidor Público (Decreto nº 1.171/1994) e nas <a href="https://www.gov.br/amplia">orientações de IA generativa do governo federal</a>. A política de IA do seu órgão prevalece sobre este guia, e a responsabilidade pelo ato é sempre do servidor.</p>
+      <p class="leis">Este site <strong>não coleta nenhum dado</strong>: não tem login, formulário, cookies nem rastreamento, e até as fontes são servidas daqui mesmo. <a href="USO-RESPONSAVEL.md">Leia o compromisso completo de uso responsável.</a></p>
+    </div>
+  </div>
+</section>
 
-<h2>Como instalar</h2>
-<table>
-<thead><tr><th>Ferramenta</th><th>O que fazer</th></tr></thead>
-<tbody>
-<tr><td><strong>ChatGPT</strong></td><td>Crie um GPT personalizado. Em <em>Instruções</em>, cole <a href="instrucoes/prompt-com-arquivo.md">prompt-com-arquivo.md</a>; em <em>Conhecimento</em>, envie <a href="conhecimento/base-sei.md">base-sei.md</a>.</td></tr>
-<tr><td><strong>Gemini</strong></td><td>Crie um Gem com os mesmos dois arquivos.</td></tr>
-<tr><td><strong>Copilot</strong></td><td>Crie um agente: instruções + arquivo de conhecimento.</td></tr>
-<tr><td><strong>Claude</strong></td><td>Envie o arquivo <code>assistente-sei.skill</code> em Configurações → Skills, ou use os dois arquivos num Projeto.</td></tr>
-<tr><td><strong>Qualquer outro chat</strong></td><td>Clique em <em>Copiar instruções</em> acima e cole no início da conversa.</td></tr>
-</tbody>
-</table>
+<section id="usar">
+  <div class="wrap">
+    <div class="cab"><span class="num">03</span><h2>Como <em>usar</em></h2></div>
+    <div class="corpo">
+      <div class="linhas">
+        <div class="linha"><strong>ChatGPT</strong><span>Crie um GPT personalizado. Em <em>Instruções</em>, cole <a href="instrucoes/prompt-com-arquivo.md">prompt-com-arquivo.md</a>; em <em>Conhecimento</em>, envie <a href="conhecimento/base-sei.md">base-sei.md</a>.</span></div>
+        <div class="linha"><strong>Gemini</strong><span>Crie um Gem com os mesmos dois arquivos.</span></div>
+        <div class="linha"><strong>Copilot</strong><span>Crie um agente com as instruções e o arquivo de conhecimento.</span></div>
+        <div class="linha"><strong>Claude</strong><span>Envie <code>assistente-sei.skill</code> em Configurações → Skills, ou use os dois arquivos num Projeto.</span></div>
+        <div class="linha"><strong>Outro chat</strong><span>Clique em <em>Copiar instruções</em> e cole no início da conversa.</span></div>
+      </div>
+      <p class="obs">Antes de usar no trabalho, confira se a política do seu órgão autoriza a ferramenta de IA escolhida.</p>
+    </div>
+  </div>
+</section>
 
-<h2>Experimente perguntar</h2>
-<ul>
-<li class="ex">"Como faço para outra unidade assinar um documento meu?"</li>
-<li class="ex">"Assinei e o ícone de excluir sumiu. E agora?"</li>
-<li class="ex">"Enviei o processo e ele sumiu da minha tela. Perdi?"</li>
-<li class="ex">"Como dou acesso a um processo sigiloso para um colega?"</li>
-</ul>
+<section>
+  <div class="wrap">
+    <div class="cab"><span class="num">04</span><h2>Experimente <em>perguntar</em></h2></div>
+    <ul class="corpo perguntas">
+      <li>Como faço para outra unidade assinar um documento meu?</li>
+      <li>Assinei e o ícone de excluir sumiu. E agora?</li>
+      <li>Enviei o processo e ele sumiu da minha tela. Perdi?</li>
+      <li>Como dou acesso a um processo sigiloso para um colega?</li>
+    </ul>
+  </div>
+</section>
 
-<h2>Encontrou um erro?</h2>
-<p>Abra uma <a href="https://github.com/bsantospereira/assistente-sei/issues/new?template=correcao.md">sugestão de correção</a> com a fonte (manual ou norma). Não inclua número de processo, nomes ou dados.</p>
+<section class="erro">
+  <div class="wrap">
+    <div class="cab"><span class="num">05</span><h2>Encontrou <em>um erro?</em></h2></div>
+    <div class="corpo">
+      <p>Abra uma <a href="https://github.com/bsantospereira/assistente-sei/issues/new?template=correcao.md">sugestão de correção</a> indicando a fonte (manual ou norma). Não inclua número de processo, nomes ou dados.</p>
+    </div>
+  </div>
+</section>
+</main>
 
 <footer>
-<p>Versão 1.0.0 · dezembro de 2026 · Conteúdo sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a> · <a href="https://github.com/bsantospereira/assistente-sei">Código no GitHub</a></p>
-<p>SEI é um sistema desenvolvido pelo Tribunal Regional Federal da 4ª Região (TRF4).</p>
+  <div class="wrap">
+    <span>Criado por <a href="https://github.com/bsantospereira">Bruna dos Santos Pereira</a><svg class="star" aria-hidden="true"><use href="#estrela"/></svg>Versão 1.0.0 · dezembro de 2026</span>
+    <span>Conteúdo sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a> · SEI é um sistema desenvolvido pelo TRF4</span>
+  </div>
 </footer>
-</main>
+
 <script>
 document.getElementById('copiar').addEventListener('click', async () => {
   const ok = document.getElementById('ok');
@@ -97,7 +242,7 @@ document.getElementById('copiar').addEventListener('click', async () => {
     await navigator.clipboard.writeText(t);
     ok.textContent = 'Copiado! Cole no início da conversa.';
   } catch (e) {
-    ok.innerHTML = 'Não foi possível copiar. <a href="instrucoes/prompt-completo.md">Abra o arquivo</a> e copie.';
+    ok.innerHTML = 'Não deu para copiar. <a href="instrucoes/prompt-completo.md">Abra o arquivo</a> e copie.';
   }
 });
 </script>
