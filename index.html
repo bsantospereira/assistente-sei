@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistente SEI – guia aberto para servidores usarem com IA</title>
+<meta name="description" content="Instruções e base de conhecimento abertas para tirar dúvidas sobre o SEI no ChatGPT, Claude, Gemini ou Copilot. Projeto não oficial.">
+<style>
+:root{--fg:#1c2430;--mut:#5a6472;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8;--acc:#0b5d4b;--acc2:#e8f2ef;--warn:#7a4b00;--warnbg:#fff6e0}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--acc)}main{max-width:860px;margin:0 auto;padding:48px 22px 80px}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);background:var(--acc2);padding:4px 10px;border-radius:99px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:16px 0 12px;letter-spacing:-.02em}
+h2{font-size:24px;margin:52px 0 14px}
+.lead{font-size:20px;color:var(--mut);margin:0 0 26px}
+.aviso{background:var(--warnbg);color:var(--warn);border-left:4px solid #d99a1e;padding:12px 16px;border-radius:6px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
+.btn{display:inline-block;padding:11px 18px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);text-decoration:none;font-weight:600;background:#fff;cursor:pointer;font-size:16px}
+.btn.p{background:var(--acc);color:#fff}.btn:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
+ol li{margin-bottom:6px}code{background:#efece4;padding:1px 6px;border-radius:4px;font-size:.9em}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+.ex{font-style:italic;color:var(--mut)}footer{margin-top:60px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:20px}
+#ok{margin-left:8px;color:var(--acc);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">Aberto · gratuito · não oficial</span>
+<h1>Assistente SEI</h1>
+<p class="lead">Transforme a IA que você já usa num guia do SEI para o dia a dia: passo a passo com o nome certo dos botões e as regras que mais causam erro.</p>
+<p class="aviso"><strong>Projeto independente.</strong> Não é mantido pelo TRF4, pelo MGI nem por nenhum órgão, e não substitui o manual, as normas e o suporte do SEI do seu órgão. Verifique se a política do seu órgão permite usar a ferramenta de IA escolhida.</p>
+
+<div class="btns">
+  <button class="btn p" id="copiar" type="button">Copiar instruções (qualquer IA)</button><span id="ok" role="status" aria-live="polite"></span>
+  <a class="btn" href="assistente-sei.skill" download>Baixar Skill para Claude</a>
+  <a class="btn" href="conhecimento/base-sei.md" download>Baixar base de conhecimento</a>
+</div>
+
+<h2>Por que é seguro usar</h2>
+<div class="grid">
+  <div class="card"><h3>Não acessa o SEI</h3><p>Não pede login, senha nem token. Só explica como fazer.</p></div>
+  <div class="card"><h3>Não recebe processos</h3><p>Você não precisa colar documento nenhum. A dúvida é sobre o sistema, não sobre o conteúdo.</p></div>
+  <div class="card"><h3>Diz quando não sabe</h3><p>Instruído a não inventar botões e a apontar o manual ou o suporte do órgão.</p></div>
+  <div class="card"><h3>Fontes públicas</h3><p>Baseado em manuais oficiais e de órgãos, listados na própria base.</p></div>
+</div>
+
+<h2>Dados pessoais, sigilo e ética</h2>
+<p><strong>Para tirar dúvida sobre o SEI, a IA não precisa saber nada sobre os seus processos.</strong> Descreva a tela e a ação, nunca o caso.</p>
+<div class="card" style="border-left:4px solid #b3261e">
+<h3>Nunca cole numa ferramenta de IA</h3>
+<ul style="margin:6px 0 0;color:var(--mut);font-size:15px">
+<li>senhas, tokens ou dados de certificado digital;</li>
+<li>números de processos sigilosos ou restritos;</li>
+<li>nome, CPF, matrícula, endereço ou dados de saúde de cidadãos ou colegas;</li>
+<li>trechos, prints ou anexos de documentos restritos, sigilosos ou classificados.</li>
+</ul>
+</div>
+<p>Esses cuidados se apoiam na LGPD (Lei nº 13.709/2018), na Lei de Acesso à Informação (Lei nº 12.527/2011), no dever de sigilo do servidor (Lei nº 8.112/1990, art. 116, VIII), no Código de Ética do Servidor Público (Decreto nº 1.171/1994) e nas <a href="https://www.gov.br/amplia">orientações de IA generativa do governo federal</a>. A política de IA do seu órgão prevalece sobre este guia, e a responsabilidade pelo ato é sempre do servidor.</p>
+<p>O projeto <strong>não coleta nenhum dado</strong>: esta página não tem login, formulário, cookies nem rastreamento. <a href="USO-RESPONSAVEL.md">Leia o compromisso completo de uso responsável.</a></p>
+
+<h2>Como instalar</h2>
+<table>
+<thead><tr><th>Ferramenta</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr><td><strong>ChatGPT</strong></td><td>Crie um GPT personalizado. Em <em>Instruções</em>, cole <a href="instrucoes/prompt-com-arquivo.md">prompt-com-arquivo.md</a>; em <em>Conhecimento</em>, envie <a href="conhecimento/base-sei.md">base-sei.md</a>.</td></tr>
+<tr><td><strong>Gemini</strong></td><td>Crie um Gem com os mesmos dois arquivos.</td></tr>
+<tr><td><strong>Copilot</strong></td><td>Crie um agente: instruções + arquivo de conhecimento.</td></tr>
+<tr><td><strong>Claude</strong></td><td>Envie o arquivo <code>assistente-sei.skill</code> em Configurações → Skills, ou use os dois arquivos num Projeto.</td></tr>
+<tr><td><strong>Qualquer outro chat</strong></td><td>Clique em <em>Copiar instruções</em> acima e cole no início da conversa.</td></tr>
+</tbody>
+</table>
+
+<h2>Experimente perguntar</h2>
+<ul>
+<li class="ex">"Como faço para outra unidade assinar um documento meu?"</li>
+<li class="ex">"Assinei e o ícone de excluir sumiu. E agora?"</li>
+<li class="ex">"Enviei o processo e ele sumiu da minha tela. Perdi?"</li>
+<li class="ex">"Como dou acesso a um processo sigiloso para um colega?"</li>
+</ul>
+
+<h2>Encontrou um erro?</h2>
+<p>Abra uma <a href="https://github.com/bsantospereira/assistente-sei/issues/new?template=correcao.md">sugestão de correção</a> com a fonte (manual ou norma). Não inclua número de processo, nomes ou dados.</p>
+
+<footer>
+<p>Versão 1.0.0 · dezembro de 2026 · Conteúdo sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a> · <a href="https://github.com/bsantospereira/assistente-sei">Código no GitHub</a></p>
+<p>SEI é um sistema desenvolvido pelo Tribunal Regional Federal da 4ª Região (TRF4).</p>
+</footer>
+</main>
+<script>
+document.getElementById('copiar').addEventListener('click', async () => {
+  const ok = document.getElementById('ok');
+  try {
+    const t = await (await fetch('instrucoes/prompt-completo.md')).text();
+    await navigator.clipboard.writeText(t);
+    ok.textContent = 'Copiado! Cole no início da conversa.';
+  } catch (e) {
+    ok.innerHTML = 'Não foi possível copiar. <a href="instrucoes/prompt-completo.md">Abra o arquivo</a> e copie.';
+  }
+});
+</script>
+</body>
+</html>
