@@ -72,6 +72,9 @@ O projeto **não coleta nenhum dado**: não tem servidor, login, formulário, co
 ## Como contribuir
 Veja [CONTRIBUTING.md](CONTRIBUTING.md). Correções de passo a passo com indicação da fonte são a contribuição mais valiosa.
 
+## Autoria
+Criado por **Bruna dos Santos Pereira** · [LinkedIn](https://www.linkedin.com/in/bruna-dos-santos-pereira-70028793/) · [GitHub](https://github.com/bsantospereira)
+
 ## Licença
 Conteúdo sob [Creative Commons Atribuição 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br): pode usar, adaptar para o seu órgão e redistribuir, citando a origem.
 
